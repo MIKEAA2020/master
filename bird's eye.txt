@@ -1,0 +1,669 @@
+astra:
+The deepest question shared by these works is:
+
+> **How can a system turn an external world into an internal representation, an adaptive policy, or a composable process—without violating the constraints that make that construction operationally meaningful?**
+
+The answer is not simply “use a sufficiently expressive model.” Expressiveness, admissibility, and compositional coherence are different requirements. A representation can be accurate but impossible to update with the available memory. An adaptation can be locally optimal but participate in a dangerous sequence. An algebraic construction can work for unrestricted quantum maps but cease to exist when probability normalization is imposed.
+
+Taken together, the papers develop a **constraint-sensitive theory of representation, adaptation, and composition**. Its organizing principle is:
+
+> **Do not ask only whether an internal description exists. Ask whether it remains valid under the operations the system must perform.**
+
+There are three main pillars. Papers **c and d** present substantially the same viability-geometric program; **e and g** form a related quantum-normalization program.
+
+| Layer | Central question | Characteristic obstruction |
+|---|---|---|
+| **Compositional structure — e, g** | Can an environment be internalized universally within the chosen process types? | Normalization can prevent the required adjoints from existing. |
+| **Bounded representation — b** | How faithfully can histories, specifications, or channels be represented under a resource budget? | Update-compatible compression incurs task-dependent distortion and implementation costs. |
+| **Adaptive dynamics — c, d** | What happens when admissible policies are transported through changing conditions? | Noncommuting adaptations produce holonomy and potentially erode viability. |
+
+These are complementary layers, not deductions from one another.
+
+---
+
+## 1. The structural layer: not every environment can become an internal object
+
+Papers **e and g** establish the outermost constraint on the picture: **universal internalization is a substantive mathematical property, not something every process theory automatically possesses.**
+
+Let \(D_E\) denote decoration by an environment \(E\). A right adjoint would provide an internalization operation \(R_E\) satisfying, schematically,
+
+\[
+\operatorname{Hom}(D_E X,Y)
+\cong
+\operatorname{Hom}(X,R_EY),
+\]
+
+naturally across the allowed sources and targets.
+
+This is much stronger than constructing a model for one particular interaction. It says that environmental dependence can be repackaged internally **uniformly and compositionally**.
+
+In the specified normalized quantum-process categories, that universal repackaging fails.
+
+The normalization-defect principle explains why. Trace normalization imposes rigid relations among the coefficients of the affine-dimension formulas for admissible transformations. Environment decoration changes a distinguished coefficient without making the corresponding change to the constant term. No candidate normalized representing object can reproduce the resulting dimensions uniformly.
+
+The important point is that this is **not merely a shortage of parameters**. Choosing a larger internal object does not, by itself, repair the structural incompatibility.
+
+The positive alternatives are equally important:
+
+- enlarge the process-type universe;
+- remove normalization and work with unrestricted completely positive maps;
+- retain the physical constraints but accept a controlled approximation.
+
+Separate approximation results then show that some such compromises have unavoidable costs—for example, nonzero worst-case diamond-norm error for continuous channel encodings below the full channel-space dimension.
+
+Even the scalar-dynamics results in **e** reinforce this theme: within the stated setting, demanding exact additivity under both composition and tensor severely restricts the dynamics, yielding logarithmic boundary terms.
+
+**The lesson:** algebraic elegance does not automatically survive operational constraints.
+
+This does **not** rule out process-specific recovery, dilation, or simulation. Nor does it rule out internal homs in every broader normalized type system. The obstruction concerns universal representation within the specified categories.
+
+---
+
+## 2. The representational layer: internal state must preserve the distinctions that future operation needs
+
+Once universal internalization is unavailable—or simply unnecessary—the practical question becomes:
+
+> What task-relevant part of the environment can a bounded system retain?
+
+Paper **b** supplies a quantitative theory of that question.
+
+Its central object is a regime-specific approximation gap, schematically
+
+\[
+\Delta_r(M)
+=
+\inf_{Q\in\mathcal F_r(M)}
+\bigl[\mathcal L_r(Q)-\mathcal L_r^\star\bigr],
+\]
+
+where the admissible class, loss, resource, aggregation, and protocol are all explicitly typed.
+
+The three regimes preserve different things:
+
+- **Commitment:** distinctions needed to realize a deterministic specification.
+- **Retention:** distinctions needed to predict a stochastic controlled process.
+- **Grounding:** structure needed to realize or approximate a stochastic channel.
+
+Their shared syntax does not make their semantics interchangeable.
+
+### The crucial requirement is compatibility with continuation
+
+A finite-state representation is not just a clustering of past observations. If two histories are assigned the same internal state, their identification must remain compatible with subsequent inputs and outputs.
+
+That is why right congruences, unifilar updates, and lumpability are central. They express a stronger demand than “these histories look similar now”:
+
+> **These histories can be treated as equivalent while the system continues operating.**
+
+In retention, predictive compression must also support the permitted state-update mechanism. In general unifilar settings, predictive equivalence alone may therefore be too coarse.
+
+This is the representational counterpart of the compositional problem in **e/g**: a plausible internal object must survive the operations imposed on it.
+
+### Compact mathematics is not necessarily compact implementation
+
+The grounding results make another distinction essential to the grand picture.
+
+A low-rank linear Hankel realization can be much smaller than a deterministic finite-state realization. The unrestricted linear relaxation has the spectral characterization
+
+\[
+\Delta_{\mathrm{grd}}^{\mathrm{unres}}(M)
+=
+\sigma_{M+1}(H_\nu),
+\]
+
+but this is not a formula for exact symbolic deterministic grounding. Hankel structure introduces further requirements, and deterministic implementation can be far more expensive than formal linear rank suggests.
+
+Thus:
+
+> **A concise description in a relaxed mathematical language need not be a feasible realization in the intended operational language.**
+
+The hardness and learning results add another separation: the existence of a good bounded representation does not imply that it is easy to find or learn.
+
+The resulting resource theory concerns not just memory, but the relationship among **fidelity, realizability, computation, and observation protocol**.
+
+---
+
+## 3. The dynamical layer: valid local adaptations need not compose into a harmless history
+
+Papers **c and d** address what happens after an internal policy has been selected and the environment begins to change.
+
+Their key move is to replace the picture
+
+\[
+\text{environmental condition}\longmapsto\text{one policy}
+\]
+
+with a bundle of admissible policies over environmental conditions, together with a rule for transporting policy through that bundle.
+
+On a constant-active-set stratum, this transport is the Fisher-minimal, KKT-projected adjustment law. When active constraints change, the system crosses into another stratum, and boundary/reset data must be respected.
+
+The central phenomenon is **holonomy**:
+
+> Returning the environment to its initial condition need not return the internal policy to its initial state.
+
+For example, changing condition \(a\), then \(b\), then reversing \(a\), then reversing \(b\), can close a loop in environmental space while leaving a residual policy displacement. The order of adjustment matters.
+
+### Curvature becomes operationally significant through viability
+
+Not every residual displacement is harmful. Viability-weighted curvature singles out the components that erode active survival margins.
+
+For a sufficiently small loop within a smooth stratum, the result has the schematic form
+
+\[
+\text{endpoint viability loss}
+\;\le\;
+\kappa_{\mathrm{viab}}(u,v)\,
+\text{loop area}
++
+o(\text{loop area}).
+\]
+
+The weighting is essential: geometric curvature alone is not yet a risk measure. It becomes one through its contraction with the covectors that identify directions of declining viability.
+
+At constraint-switching walls, the ordered boundary/reset contributions must also be retained. One cannot replace the actual sequence by an unordered collection of locally safe adjustments.
+
+Nor should the small-loop endpoint theorem be mistaken for a complete all-time safety certificate. Intermediate states, larger excursions, and regime switches require their own control.
+
+### The categorical machinery is constructive, not merely descriptive
+
+The stratified-connection framework, lax gluing, optics, and contraction results provide ways to assemble and stabilize systems without pretending their geometry is globally flat.
+
+The maintenance and RAF constructions similarly address how organization can be assembled across scales while keeping adapters and compatibility conditions explicit.
+
+The positive conclusion is:
+
+> **Path dependence need not be eliminated to obtain coherent composition. It must be represented and controlled.**
+
+---
+
+## 4. What really unifies the three pillars
+
+The strongest unification is architectural and methodological, with some natural analytic bridges. It is not an assertion that all three obstructions are one invariant.
+
+### A. The fundamental test is admissibility under composition
+
+Each program rejects a tempting shortcut:
+
+- **b:** fitting present observations is not enough; the representation must remain update-compatible.
+- **c/d:** satisfying local constraints is not enough; the ordered sequence of adaptations matters.
+- **e/g:** constructing an internal hom in a relaxed category is not enough; it must remain inside the normalized process types.
+
+In each case, the relevant mathematical object is not an isolated state or map. It is an object together with the operations, interfaces, and continuations under which it must remain meaningful.
+
+This is why the papers repeatedly need explicit typing. A claim can be true for one feasible class, support, protocol, or aggregation and false for another.
+
+### B. Boundaries carry information that cannot always be discarded
+
+The three programs expose three different boundaries:
+
+1. **Past/future:** what must the internal state remember?
+2. **System/environment:** what can be internalized, and what interface must remain explicit?
+3. **Current/future feasibility:** which adaptation paths preserve sufficient viability margin?
+
+These boundaries are not merely imperfections to be erased. They help define what the system is capable of doing.
+
+A finite-state quotient records which historical distinctions matter. A stratified connection records how policy changes depend on the route taken. A typed process interface records which environmental dependence cannot be universally absorbed.
+
+### C. Relaxation is useful, but returning to feasibility has a price
+
+Several mathematically attractive constructions work in enlarged or simplified settings:
+
+- linear rank can replace deterministic state complexity;
+- unrestricted CP maps can replace deterministic normalized processes;
+- a single smooth stratum can replace a switching constraint landscape.
+
+These are valuable analytical moves. But none licenses silently transferring its conclusions back to the original constrained setting.
+
+The recurring discipline is:
+
+> **Identify the relaxed construction, identify the restoration of constraints, and quantify—or prove the impossibility of—the return.**
+
+### D. Well-posed self-reference is weaker than universal self-containment
+
+This resolves an apparent tension between the viability and quantum papers.
+
+The projected-CPTP contraction in **c/d** can establish a well-defined fixed point for a particular feedback construction. The no-go theorems in **e/g** can simultaneously forbid universal environment-internalization adjoints.
+
+There is no contradiction.
+
+A specified feedback map having a stable fixed point is a much weaker requirement than every environmental interaction admitting universal currying.
+
+**A system can support coherent recursion without possessing universal categorical closure.**
+
+---
+
+## 5. The constructive synthesis: replace universal closure with certified adequacy
+
+The papers collectively suggest a practical design program:
+
+1. **Declare the operational types.**  
+   What counts as a state, process, admissible update, viable policy, and valid interface?
+
+2. **Identify the task-relevant distinctions.**  
+   Which histories, predictions, specifications, or environmental dependencies must be preserved?
+
+3. **Quantify the resource–fidelity tradeoff.**  
+   Determine the appropriate distortion curve, zero threshold, lower bound, and implementation cost.
+
+4. **Compose through explicit interfaces.**  
+   Use the available quotient, optic, or process constructions rather than assuming unrestricted closure.
+
+5. **Analyze the actual adaptation path.**  
+   Track active constraints, ordered resets, holonomy, and available viability margin.
+
+6. **Change assumptions explicitly when necessary.**  
+   Increase resources, enlarge types, relax normalization, restrict the task, or accept certified approximation.
+
+### What a further integrated theorem would require
+
+There is a natural meeting point between the rate–distortion and contraction theories.
+
+Suppose a bounded representation produces an approximate update \(F_M\), and one can establish a **uniform** error bound
+
+\[
+d(F_M(x),F(x))\le \varepsilon_M,
+\]
+
+where \(F\) is \(q\)-contractive, \(q<1\). If both updates have fixed points, standard perturbation reasoning gives
+
+\[
+d(x_M^\star,x^\star)
+\le
+\frac{\varepsilon_M}{1-q}.
+\]
+
+An \(L\)-Lipschitz viability margin would then change by at most
+
+\[
+\frac{L\varepsilon_M}{1-q}.
+\]
+
+This illustrates how bounded representation error could become a closed-loop viability certificate.
+
+But the missing bridge must actually be proved: a stationary average KL gap does **not** automatically imply the required uniform update error. Rare events may dominate survival even when average distortion is small. Environmental cycles would still require the separate stratified-holonomy analysis.
+
+Similarly, KL and Fisher–Rao geometry provide a natural local connection in regular interior regimes, but not an automatic identification of global information loss with viability erosion.
+
+---
+
+## 6. What the grand picture does—and does not—claim
+
+The synthesis does **not** produce a universal scalar measuring all limitations.
+
+Paper **b** explicitly establishes independence among its three regime-specific obstructions. There is still less justification for identifying those quantities with viability curvature or quantum normalization defects. Its Rényi/Schatten vertex correspondence is an organizing consistency, not a derivation of a master law.
+
+The proof boundaries also remain important:
+
+- spectral exactness in a relaxation is not exact deterministic grounding;
+- the quantum no-go results concern specified process types;
+- local endpoint bounds are not unrestricted global safety theorems;
+- the homotopy-theoretic extension has marked proof-sketch components.
+
+These qualifications are not obstacles to the synthesis. They exemplify its central discipline: **preserve the distinctions on which a claim depends.**
+
+## Bottom line
+
+The emerging picture is a mathematics of **controlled openness**:
+
+> A system need not internalize everything, remember everything, or adapt path-independently to operate coherently. It needs a correctly typed partial representation, an honest resource and error budget, explicit interfaces, and control over the cumulative consequences of its updates.
+
+For agents and living systems, the corresponding interpretation is that **autonomy is not the elimination of environmental dependence**. It is the ability to organize that dependence: retaining sufficient memory, maintaining viable margins, and composing interactions without concealing their costs.
+
+The unifying shift is therefore **from ideal self-contained objects to constrained processes whose adequacy is task-relative, path-sensitive, and quantitatively certified**.
+fable:
+# One obstruction, three faces
+
+**The picture in a sentence.** Every one of these works takes a *bounded, normalized, sequentially composed process*—a finite-state transducer (b), a viable adaptive policy (c≡d), a quantum comb (e, g)—and asks whether the process's **context** (the history it has read, the environmental path it has walked, the environment it is wired to) can be **absorbed into the process itself**, uniformly and lawfully. The shared answer: a **conservation-type constraint** (determinism/stochasticity, viability, trace preservation) makes universal absorption impossible; the impossibility is a **quantity, not a verdict** (a singular value, a curvature, an intercept); and that quantity then organizes everything that remains possible—approximation, stabilization, learning.
+
+Housekeeping: there are three bodies of work, not six. (c) and (d) are two framings of one four-pillar framework; (e) and (g) are the same program at increasing order. (f) is absent; both c and d defer to an "application paper" (atomic curvature measure, genome-scale validation), which is the natural occupant of the empty slot—the empirical instantiation. I treat it as a placeholder.
+
+---
+
+## 1. The schema all three instantiate
+
+Five ingredients recur, with different semantics:
+
+1. **A composition structure.** Strings and histories under suffix extension (b); paths and loops in a control base (c/d); slot-insertion of combs into combs (e/g).
+2. **A budget.** State count *M* or Hankel rank (b); loop size and stratum (c/d); interface dimension and comb order (e/g).
+3. **A normalization constraint.** Determinism, unifilarity, stochasticity (b); the policy simplex plus a viability inequality and KKT active set (c/d); trace preservation, recursively at every slot (e/g).
+4. **A context functor.** History extension; environmental displacement; environment decoration by identity-wire insertion.
+5. **An internalization question.** Does a finite-index right congruence exist (history ↦ state)? Is transport flat (path ↦ endpoint)? Does decoration have a right adjoint (environment ↦ curried process)?
+
+This is exactly what (b) calls "one syntax, three semantics," lifted one level: one syntax across three *disciplines*.
+
+## 2. The theorem-shape (where the real unification lives)
+
+Across the corpus the result always has the same four clauses.
+
+**(i) Unnormalized is closed, flat, exact.**
+- Drop positivity/normalization and a stochastic process is just a Hankel matrix; the best rank-*M* approximation is Eckart–Young–Mirsky, gap exactly σ_{M+1}(H_ν). *(b)*
+- Drop trace preservation and CP maps form a compact closed category: environment decoration has a two-sided adjoint, currying is free. *(e)*
+- Drop normalization and the Fisher metric on positive measures is flat (Hellinger: m ↦ 2√m is an isometry onto a Euclidean orthant). *(implicit in c/d's choice of Fisher–Rao)*
+
+**(ii) Normalization breaks closure—and it breaks it *affinely*.** The failure is never a scaling law; it is a constant term that refuses to scale.
+- Restore the requirement that the realization be a *machine*—unifilar, stochastic, deterministic—and the clean answer becomes a floor (σ_{M+1} from below), a conditional equality (AAK, unconditional only for one letter), and a superpolynomial determinism gap. The simplex boundary is what forces the interiority hypothesis in the natural-parameter chart, "and the hypothesis cannot be removed." *(b)*
+- Restore trace preservation and the hom-sets become affine; their dimension polynomials acquire a pinned intercept; decoration rescales the distinguished coefficient while leaving the intercept fixed; no representing object can match it uniformly over sources, and a dual count at the trivial object traps a squared dimension strictly between consecutive squares. Neither adjoint survives, at order one, two, or any order in the comb-stable family. *(g, e)*
+- Restrict to the simplex and you are on a sphere: Fisher–Rao curvature, hence holonomy, appears. Add the viability inequality and a second, piecewise source arrives: constraint-switching walls across which transport is reset "at their true order." *(c/d)*
+
+**(iii) The defect is measured exactly.** σ_{M+1}; the KL information-bottleneck decomposition with its zero-retention threshold; the determinism gap; the mistake complexity Θ(M log M). Viability-weighted curvature as the worst-case positive-part contraction with survival covectors; per-optic Lipschitz constants. The intercept; the sharp cup defect 1 − 1/δ²; the diamond-norm floor 1/(d_A d_B).
+
+**(iv) The defect becomes the organizing quantity.** Rate–distortion curves, oracle inequalities, minimax floors (b). Small-loop erosion bounds and Banach contraction of the Krasnoselskii–Mann update (c/d). Controlled-approximation bounds and exact stationarity equations (e).
+
+## 3. Three coordinates for one defect: {0, 1, ∞}
+
+(b) labels its regimes by Rényi/Schatten indices and is scrupulous that this is "formal consistency rather than derivation." Read across the whole corpus, the triple is better understood as a **coordinate system in which every defect is reported**—and each body of work populates all three axes.
+
+| coordinate | b (transduction) | c≡d (viability) | e+g (quantum combs) |
+|---|---|---|---|
+| **0 — counting** | Myhill–Nerode index, Hankel rank, deterministic state complexity, zero thresholds | active-set strata, re-stratification events, RAF membership (filtered colimit) | affine dimension polynomials, exact normalization ranks at each order, "between consecutive squares" |
+| **1 — entropic** | full-KL gap, information-bottleneck decomposition, natural-parameter chart | Fisher–Rao bundle, Fisher-minimal (KKT) transport | logarithmic boundary terms as the only composition/tensor-additive scalar laws |
+| **∞ — extremal** | σ_{M+1}, spectral converse with constant 1, Schatten template, Ky Fan majorization | worst-case covector contraction, Lipschitz/Banach constants, projected CPTP contraction | diamond-norm floor, sharp defect 1 − 1/δ² |
+| **ideal (unnormalized) case** | linear Hankel relaxation, EYM | flat Hellinger cone | compact-closed CP, two-sided adjunction |
+| **context to internalize** | history → state | path → endpoint | environment → process |
+| **obstruction** | variational gap / determinism gap | holonomy | no left or right adjoint |
+
+(b)'s **independence theorem**—the three obstructions vary independently, no cross-regime ordering—is then the statement that these are genuinely three axes, not one number in disguise. Nothing in e/g or c/d contradicts this; both report counting, entropic, and extremal defects separately.
+
+## 4. The common shape: locally fine, globally obstructed
+
+Holonomy is the archetype, and all three say it in their own words:
+
+- *c/d:* each adaptation is "individually harmless"; a closed loop of them erodes the viability margin by an amount bounded by the curvature.
+- *g:* the obstruction "is uniform over all sources and is consistent with the recoverability of individual processes"—you can always recover *a* process, you can never *curry* them all at once.
+- *b:* finite prefixes match; the gap lives in the stationary aggregate, which is why Cesàro/discounted aggregation is non-negotiable and "finite prefixes do not define a probability measure over all lengths." The online protocols price exactly this: Θ(M log M) mistakes and Θ(√(T M log M)) regret are the cost of not knowing, in advance, which residual class the context belongs to.
+
+Non-existence of an adjoint, non-triviality of holonomy, and a positive stationary gap are three expressions of one failure: **naturality** (a single construction that works coherently for all contexts) fails even where **pointwise** existence holds.
+
+## 5. The dialectic: normalization buys stability and costs closure
+
+This is the deepest common point and it is easy to state wrongly. Normalization is not an inconvenience to be regretted; it is what makes these objects *processes* at all. CPTP maps are trace-norm contractions—c/d use precisely this to settle the Zeno self-reference. Stochastic machines have stationary laws—b's entire average-case theory rests on them. Viability is forward-invariance of the living set.
+
+So the same constraint that confers stability (contraction, stationarity, survival) withdraws closure (currying, flatness, finite-index quotients). (b)'s **Price-of-Safety surrogate with its Ky Fan majorization law** is the explicit exchange rate in one regime; c/d's viability-weighted curvature is the exchange rate in another; e/g's "trace scaling and rank-one evaluation prevent restriction to deterministic channels" is the categorical form of the same bill. Dualizability and determinism do not coexist.
+
+## 6. The response typology, and the discipline it requires
+
+(e) names three exits: **enlarge the type universe, remove normalization, accept controlled approximation.** They are already the architecture of the other two:
+
+- *Enlarge:* b's ladder of feasible sets (deterministic Mealy ⊂ unifilar ⊂ linear Hankel), each rung shrinking the gap; c/d's 2-categorical boundary span, filtered colimits of RAF sets, and the ∞-categorical/HoTT "homotopy fixed-point extension"—homotopy fixed points being exactly what you ask for when strict ones are obstructed; e/g's own concession that "broader normalized type systems may still admit internal homs."
+- *Denormalize:* b's Hankel relaxation; the Hellinger cone; CP maps.
+- *Approximate:* rate–distortion itself; small-loop bounds and contraction constants; diamond-norm floors.
+
+Because the first exit is always available in principle, **obstructions are type-relative, and an unstated type is an empty claim.** That is why all three insist on declaration: b's explicit type signature on every result (regime, feasible set, aggregation, support, protocol, bridge); c/d's declared tie-break for the degenerate flux boundary and marked proof-sketch status; g's "finite-dimensional one-slot deterministic superchannel category" named down to its Choi normalization. The hygiene is not pedantry; it is the precondition for the no-go being a theorem rather than a mood.
+
+## 7. What the unification is—and isn't
+
+It is an identification of **syntax** (the five-ingredient schema), of **theorem-shape** (the four clauses of §2), and of **defect coordinates** (§3). It is not a master theorem from which b, c/d, and e/g fall out as corollaries—and (b) itself, by proving independence *within* its own house, warns against expecting one. Open edges remain open: exact symbolic deterministic grounding (b), the multiletter AAK embedding (b), the HoTT extension (c/d), broader normalized type systems (e), and the missing empirical paper (f).
+
+## 8. Where the union points
+
+1. **Intercept bookkeeping for grounding.** Stochastic realizations in (b) are affine polytopes, not linear spaces. Applying (g)'s constant-term counting to them is the most natural attack on b's declared open problem: the determinism gap may be an intercept.
+2. **A connection on comb space.** Decoration without a uniform adjoint is a bundle without a global trivialization. Define transport over a base of environments and ask whether the intercept is a holonomy or a characteristic class—importing c/d's machinery into e/g.
+3. **Rate–distortion for viability.** (c/d) bound an agent's risk but never budget its internal state; (b) budgets state but has no survival constraint. The merged object—the viability-weighted curvature of the best *M*-state controller, with re-stratification thresholds matched to b's zero thresholds—is the obvious joint program, and b's Price-of-Safety term is the bridge already built.
+4. **Test the triad.** Does an independence theorem à la (b) hold for dimension, logarithmic, and diamond-norm defects in e/g, and for strata, Fisher, and covector defects in c/d? If yes, {0,1,∞} is promoted from consistency to structure.
+5. **A conceptual prediction.** An agent that cannot curry its environment must re-measure it when the regime changes. c/d's empirical finding—labels invariant across six supply axes, re-stratifying only at regime switches—is precisely what e/g's obstruction predicts for any normalized agent. That coincidence is the strongest hint that the three faces belong to one object.
+grok:
+The corpus is one comparative theory of sequential agency under a constraint that will not internalize. A process can transduce, stay viable, or stay normalized step by step, and still fail to absorb its history, its environment, or the order of its own adaptations. The price of that failure is a typed defect: a rate gap, a viability-weighted holonomy, or a normalization intercept. The works do not derive one another. They are three faces of the same obstruction, and the point of the picture is that the faces do not collapse.
+
+## The question
+
+What can be moved inside a sequential agent, and what must remain outside?
+
+- Outside, in the transduction theory, is the residual history of a sequential object. Inside is a finite-state carrier: a Mealy machine, a unifilar causal machine, or a finite-rank Hankel section. The budget is a state count \(M\), or an operator rank. The loss is regime-specific.
+- Outside, in the viability theory, is a changing environment whose shifts need not commute. Inside is a policy on a Fisher–Rao bundle, optimal only on the active constraint set, with a viability margin and a maintenance graph. The carrier is a stratified connection. The loss is endpoint erosion of the margin.
+- Outside, in the quantum-process theory, is an environment wire. Inside would be a currying — a right adjoint to decoration by identity-wire insertion, or a left adjoint, or a closed tensor. The carrier is a normalized Choi operator, a channel, a superchannel, or a comb of finite order. The constraint is trace normalization.
+
+In each case the naive hope is the same universal property: the context should become an internal hom, a quotient state, or a flat transport, so that interacting with the outside is just evaluation. The theorems say when that property dies, what invariant measures the corpse, and which weakenings resurrect a usable substitute.
+
+## Shared syntax, split semantics
+
+The transduction paper states the syntax outright: histories, finite-index right congruences, quotient machines, stationary aggregation, variational gaps. The other papers use the same skeleton under different names.
+
+| Role | Transduction | Viability | Normalized processes |
+|---|---|---|---|
+| Raw sequential data | histories, channels, controlled processes | control base, environmental shifts | wires, combs, Choi operators |
+| Constraint | determinism, unifilarity, finite index, rank | active-set strata, viability margin | trace normalization |
+| Internal carrier | quotient machine, Hankel section | stratified connection, KKT/Fisher transport | would-be internal hom |
+| Accumulation | Cesàro or discounted prefix aggregation | piecewise holonomy, boundary resets | higher-order composition, decoration |
+| Defect | distortion gap, \(\sigma_{M+1}\), determinism gap | viability-weighted curvature | intercept mismatch, diamond-norm floor |
+
+Commitment, retention, and grounding share that syntax and differ in semantic object: deterministic specifications through Mealy machines and Myhill–Nerode residuals; stochastic controlled processes through stationary controlled unifilar machines and lumpable quotients; stochastic channels through linear finite-rank Hankel realizations, where the resource is operator rank rather than quotient index. Viability adds a geometric semantics on the same pattern: the connection on a constant-active-set stratum is Fisher-minimal transport, the KKT projection, and loops that cross a switching wall are not computed by pretending the wall is absent. Quantum processes add an affine semantics: hom-sets are affine spaces whose dimensions are polynomials in squared interface dimensions, and normalization pins the constant term of each polynomial to one distinguished coefficient.
+
+The methodological law, repeated in every regime, is that a claim without a type signature is not a claim. Regime, feasible set, aggregation, support, protocol, and analytical bridge must be fixed before a gap is quoted. A retention KL identity is not a commitment theorem. A no-go for normalized combs is not a no-go for completely positive maps. A small-loop bound on one stratum is not a certificate across a wall. Seven domain bridges are typed as optics precisely so that Lipschitz constants stay per-optic. Broader normalized type systems may still have internal homs; the no-go is for the specified process types.
+
+## The obstruction is failure of a universal, not failure of an instance
+
+This is the logical form that unifies the no-go theorems.
+
+An individual process can still be recovered. An individual adaptation can still be safe. An individual residual can still be exact. What fails is the uniform, natural, order-independent internalization.
+
+- Environment decoration on deterministic superchannels, and on deterministic combs of every finite order, has neither a right nor a left adjoint once the environment is nontrivial. A right adjoint would have been currying: the environment absorbed as an internal hom. Unrestricted completely positive maps still have that hom, through compact closure. Normalization destroys it. Decoration rescales the distinguished coefficient of the dimension polynomial and leaves the constant term fixed, so no object that obeys its own normalization constraint can reproduce the decorated dimensions for every source. A dual count at the trivial object lands a squared dimension strictly between consecutive squares, so there is no left adjoint either. The canonical parallel tensor is not closed at nontrivial environment objects. From order three onward, in the family stable under arbitrary auxiliary combs, adding an environment to an input has neither adjoint; with the channel and superchannel cases this is an all-order family. The obstruction is uniform over sources and compatible with recovering any single process.
+- A sequence of individually manageable adaptations can close into a threat. On each stratum the policy is the constrained optimum. Around a loop that crosses a constraint-switching wall transversally in pairs, piecewise holonomy with boundary resets at their true order need not return the policy to itself. Endpoint erosion of the viability margin is bounded by the viability-weighted curvature: the worst-case positive-part contraction against active survival covectors. Path-dependent risk is monodromy. Local KKT safety does not glue to a flat global section. Gluing in the 2-category of stratified connections is lax, not strict; the laxator is the defect.
+- Exact symbolic structure does not yield a uniform finite-state realization across regimes. Predictive states and Myhill–Nerode residuals can be exact, and the zero-retention threshold sits at the stationary support size of distinct predictive states in the input-driven theory, or at the coarsest unifilar-lumpable refinement of the predictive-kernel partition in general. Below that threshold the retention gap need not vanish. Formal Hankel rank and deterministic state complexity are separated by a superpolynomial, sub-exponential determinism gap. The three regimes’ obstructions vary independently, so no cross-regime ordering holds. Pointwise exactness is not a uniform finite machine.
+
+The same sentence covers all three: pointwise safety does not imply natural safety. No adjoint, no flat connection, no zero-gap finite carrier — while each instance may remain fine.
+
+## Defects are boundary terms
+
+The quantitative invariants are different theorems. They have the same shape. A linear or local construction misses an affine or global constraint, and the miss is a boundary term.
+
+Normalization is an intercept. It ties the constant term of each affine-dimension polynomial rigidly to one coefficient. Decoration moves the coefficient and not the intercept. The defect is that mismatch. Without normalization, a two-sided adjunction returns for normal completely positive maps. Exactly the finite-dimensional Hilbert spaces are dualizable, but trace scaling and rank-one evaluation still stop the restriction to deterministic channels. The continuous scalar laws behind composition-additive and tensor-additive dynamics are logarithmic boundary terms. Nonadditive quadratic actions are a different layer: exact stationarity, with exact qubit phase classifications, not a restoration of the adjoint.
+
+Viability curvature is the curvature of a connection that preserves the constrained policy only stratumwise. The small-loop expansion is the boundary term picked up on crossing the wall. The positive part against survival covectors is the part of that term that can consume the margin. A closed sequence of harmless changes is the discrete loop; holonomy is why the composition is not the identity on the margin.
+
+Rate–distortion is the variational boundary term of a finite section. The unrestricted linear finite-rank Hankel gap is exactly the first omitted singular value, \(\sigma_{M+1}(H_\nu)\), by Eckart–Young–Mirsky. The Hankel-structured gap is at least that large, and equals it under an Adamjan–Arov–Krein embedding: unconditional for one-letter alphabets, conditional on a multiletter Nehari/AAK theorem that is not proved here. The retention full-KL gap decomposes exactly as a finite-state information bottleneck over stationary lumpable quotients, with a controlled, input-conditional analogue for general unifilar machines. For finite output alphabets a global spectral converse holds in probability coordinates with sharp constant 1; under uniform interiority a corresponding bound holds in a fixed minimal natural-parameter chart, and interiority cannot be dropped. Mistake complexity is \(\Theta(M \log M)\) in the reset-word, persistent-stream, and active residual-identification protocols, with agnostic regret \(\Theta(\sqrt{T M \log M})\). Identification of the residual is itself a sequential process with a budget; the log-multiplicative boundary is the information price of not having the congruence for free.
+
+Certified substitutes, where exact characterizations stay open, are interval bounds rather than false closed forms: finite-horizon and finite-section certificates for symbolic deterministic grounding; diamond-norm error at least \(1/(d_A d_B)\) for continuous channel encoding below the full channel-space dimension; sharp defect \(1 - 1/\delta^2\) for normalized weighted cups. A linear second-order Price-of-Safety surrogate, with a Ky Fan majorization law, is the decision-theoretic reading of the same boundary: safety is a constraint, and the price is a majorized tail, not a moral add-on.
+
+Average-case statements use stationary Cesàro or discounted prefix aggregation. Finite prefixes do not define a probability measure over all lengths. That is another boundary discipline. Infinity is a limit of aggregations, not a sample space already sitting on the prefixes.
+
+## Three exits, and only three
+
+The quantum side states the strategic trichotomy. It is the strategy of the whole corpus.
+
+Enlarge the type universe. Stratify. Pass to optics, to combs of explicit order, to lumpable quotients that remember the congruence, to a 2-categorical boundary span, and — sketched, not finished — to a homotopy fixed-point extension in homotopy type theory. The filtered-colimit construction of RAF sets is proved at the level of sets, with an adapter-level optic statement verified at scale; the \(\infty\)-categorical extension is marked as a proof sketch. Enlargement does not absorb the environment. It stops pretending that one type was ever going to.
+
+Remove the constraint. Drop normalization and compact-closed internal homs return. Drop determinism and operator rank can certify an unrestricted linear gap by singular values. Drop the active-set wall and transport is ordinary Fisher-minimal parallel transport on one stratum. Removal is an exact theorem about a different semantic object. It is not an approximation to the constrained problem. The vertex labeling of retention, commitment, and grounding by Rényi/Schatten indices \(\{0,1,\infty\}\) is a formal consistency for this menu of constraints, not a derivation; no analytic theorem depends on it.
+
+Accept controlled approximation. Then the object of the theory is the gap, not the unrealized universal property. Typed variational schemas, structural monotonicity, zero thresholds, adaptive oracle inequalities with matching minimax lower bounds under explicit floors, per-optic Lipschitz bounds, and the Banach contraction of the Krasnosel’skii–Mann-averaged update are this exit made operational. The projected CPTP contraction settles Zeno self-reference: self-modeling inside the constrained type is a contraction on the right space, not an untyped fixed-point wish. Computational hardness belongs here too. Retention is NP-complete in the Gaussian quadratic restricted regime and NP-hard under a promise, with APX-hardness for unrestricted full KL. The gap is not only analytic; optimizing it is hard in the typed feasible set.
+
+There is no fourth exit in these papers. In particular there is no theorem that viability curvature, normalization defect, and transduction gap are the same invariant. The independence theorem forbids that reduction on the classical side, and nothing in the quantum or viability texts supplies a cross-embedding that would overturn it. Analogy of form is the unity. Ordering the regimes by severity is a mistake the corpus already made impossible inside its own classical half.
+
+## What composition becomes once internalization fails
+
+If the internal hom exists, composition with the environment is evaluation. If it does not, composition must be external and bidirectional: an optic. The viability composition theorem is the positive counterpart of the adjoint no-go. Bridges are optics; each optic has its own Lipschitz constant; the averaged update contracts; self-reference is a projected contraction, not a curry. Higher-order combs are the same decision in process theory: order is part of the type, decoration is a functor one writes down, and the missing adjoint is recorded as an intercept rather than smuggled into the objects.
+
+Holonomy is what external composition accumulates when the base is stratified and the shifts do not commute. Cesàro aggregation is what external composition accumulates when the object is a bi-infinite or one-sided process and only prefixes are observed. Higher-order normalization rank is what external composition accumulates when every new tooth of a comb must re-impose the trace constraint. In all three, composition is real, associative only up to the typed structure, and not invisible. The danger lives in the closure: the loop, the stationary limit, the uniform quantification over all sources, the multiletter Hankel structure. A single step is the wrong scale at which to look for the threat.
+
+## One agent, three refusals
+
+Read as a single architecture, an adaptive sequential agent has three refusals built in.
+
+It cannot compress every sequential object to \(M\) states without a typed distortion, and the distortion’s zero set, computational cost, and identification cost are regime-dependent. Commitment, retention, and grounding do not simulate one another.
+
+It cannot treat a chain of safe local adaptations as safe. The policy bundle carries curvature once constraint walls are part of the geometry. Labels of a metabolic or maintenance regime can stay invariant under supply stress and under canonical flux selection, and still re-stratify when the regime actually switches. Invariance on a stratum is not invariance of the stratification. The atomic curvature measure and its genome-scale reading sit in the application layer of this pillar; the two viability expositions are one pillar stated twice, categorical syntax beside geometric narrative, not two independent confirmations.
+
+It cannot absorb a nontrivial environment into a normalized process at any finite order. Probability is the intercept that breaks currying. Individual recoverability survives. Universal internalization does not. Controlled approximation, a larger type universe, or an explicit retreat from normalization are the only repairs on offer, and they repair different things.
+
+## What remains open inside the picture
+
+The picture is not a closed classification. Exact symbolic deterministic grounding has no closed-form finite-budget characterization; what is established is an observable deterministic floor, its finite-state limit, and certified finite-horizon and finite-section intervals. The multiletter Nehari/AAK identification for structured Hankel gaps is a hypothesis, not a theorem. The \(\infty\)-categorical RAF extension is a sketch. Interiority cannot be omitted from the natural-parameter spectral converse. Hardness results are promise- and regime-qualified. The missing work in the sequence is not reconstructed here; nothing above depends on inventing it.
+
+The grand picture, stated without those open closures, is already stable. Sequential agency under determinism, viability, or normalization is optic rather than cartesian-closed. Exactness holds instancewise and fails uniformly. The failure is a boundary term — singular value, holonomy, intercept — and the scientific object is that term, typed so that one regime cannot forge another’s theorems.
+opus:
+# The Grand Picture: A Defect Calculus for Bounded, Situated Systems
+
+## 0. The one-sentence thesis
+
+Across all five works a single gesture recurs: **a bounded system tries to internalize something larger than itself — a history, an environment, a sequence of adaptations — by producing a *residual* of the same type as itself; the attempt has a universal property; the universal property fails; and the failure is an exactly computable defect.** What the corpus delivers, taken together, is not five theories but one **defect calculus of constrained internalization**, instantiated in three currencies (state/rank, path/order, dimension/trace) across three substrates (classical sequential computation, biological viability, quantum higher-order process theory).
+
+---
+
+## 1. The shared ontology
+
+Every paper posits the same four-part datum, under different names:
+
+| | interface | internal resource | constraint type | environment |
+|---|---|---|---|---|
+| **(b)** | input/output alphabets, protocol | state budget $M$ / operator rank | determinism, unifilarity, stationarity | the history process / channel $\nu$ |
+| **(c,d)** | control base $B$, boundary span | Fisher–Rao policy fibre, active set | viability margin $\geq 0$, KKT optimality | non-commuting environmental shifts |
+| **(e,g)** | squared interface dimensions $d_A,d_B$ | Choi operator / comb order | trace normalization (determinism) | the decorating environment wire |
+
+This is one object: **an interface, a budget, a normalization, and an outside.** The entire corpus is the study of what happens when the outside must be folded into the budget without violating the normalization.
+
+---
+
+## 2. The shared move: residuation
+
+The technical kernel shared by all five is the **residual** — "the rest of the process, given what has happened."
+
+- (b) The Myhill–Nerode residual; the Hankel operator as the factorization of future-given-past. A state *is* a residual class.
+- (c,d) Parallel transport of a policy along a path in the control base: the policy you are left holding after a sequence of adaptations. The boundary span and the maintenance graph record what survives a wall-crossing.
+- (e,g) The slot/hole of a comb; the internal hom $[\,-\,,-\,]$; currying the environment is exactly "representing the residual as an object."
+
+And the shared formal demand is identical in all three: **the residual must itself be an object of the declared type** — a state of a *finite deterministic* machine; a *viable* policy with nonnegative margin; a *normalized* comb. This is precisely a universal-property/adjunction request:
+
+- Nerode/Hankel = terminal realization (a right adjoint to the forgetful functor from machines to behaviours);
+- a flat connection with trivial holonomy = a global trivialization (an exponential/product decomposition of the bundle);
+- the internal hom = right adjoint to environment decoration.
+
+> **The unifying content of the corpus is the measured failure of residuation under type constraints.** (b) measures it in index and rank; (c,d) in curvature; (e,g) in affine dimension.
+
+---
+
+## 3. Three currencies, one obstruction: the "first excluded mode"
+
+Each work computes the defect as **the leading term of a filtration that the budget truncates**:
+
+| | filtration | defect = first excluded term | sharpness |
+|---|---|---|---|
+| **(b) grounding** | singular values $\sigma_1\ge\sigma_2\ge\cdots$ of $H_\nu$ | $\Delta^{\mathrm{unres}}_{\mathrm{grd}}(M)=\sigma_{M+1}(H_\nu)$ | Eckart–Young–Mirsky; equality in the Hankel-structured case under an AAK/Hardy embedding (unconditional for one letter) |
+| **(b) retention** | predictive-state refinements / lumpable quotients | exact finite-state information-bottleneck gap; zero at the stationary support size | exact decomposition; spectral converse with sharp constant 1 |
+| **(c,d)** | loop-area expansion of holonomy | viability-weighted curvature (worst-case positive-part contraction with active survival covectors) | small-loop viability–holonomy theorem |
+| **(e,g)** | affine-dimension polynomials in $d^2$ | the **pinned constant term** (normalization-defect/intercept) | exact ranks at every comb order; dual count at the trivial object excludes left adjoints |
+
+These are the same theorem-shape three times: *a graded object, a budget that truncates it, and a defect equal to the first discarded grade.* Curvature is the degree-two obstruction cocycle; $\sigma_{M+1}$ is the first discarded Schmidt mode; the intercept is the degree-zero coefficient that cannot be moved. Obstruction theory, spectral truncation, and dimension counting are three realizations of one filtration argument.
+
+---
+
+## 4. The single source: the normalization boundary
+
+Here is the deepest weld in the corpus. **Three apparently unrelated hypotheses are one hypothesis.**
+
+- (b) The global spectral converse holds in probability coordinates with sharp constant 1; in a natural-parameter chart it requires **uniform interiority**, and *the interiority hypothesis cannot be removed*.
+- (c,d) On **constant-active-set strata** the connection is the Fisher-minimal transport law (KKT projection) and everything is locally flat; holonomy is generated by **transversal crossings of constraint-switching walls**.
+- (e,g) Unnormalized completely positive maps enjoy a compact-closed internal hom and a two-sided adjunction; **probability normalization** — the trace-one affine hyperplane — destroys both adjoints, and rank-one evaluation and trace scaling block restriction to deterministic channels.
+
+In all three: **on the interior of the constraint the geometry is affine/flat and representation is cheap; on the boundary — active constraints, support changes, the trace-one hyperplane, degenerate supports — the flat structure fails and a defect is born.** "Interiority," "constant active set," and "unnormalized" are the same condition. "Loss of interiority," "wall crossing," and "trace normalization" are the same pathology.
+
+This also explains why Fisher–Rao appears in (c,d) and natural-parameter charts in (b) and Choi/trace geometry in (e,g): all three live on **statistical manifolds with affine constraints**, where the canonical transport is an information projection (the KKT projection *is* a constrained information projection) and the canonical distance is a divergence or an operator norm.
+
+---
+
+## 5. The local-to-global principle (the "anomaly")
+
+The most repeated moral of the corpus, stated in each paper's own idiom:
+
+- (c,d) *"Individual adaptations may appear completely safe; a sequence of individually harmless adjustments can push a system into failure."* Local strata flat, global holonomy nontrivial.
+- (e,g) *"The obstruction is uniform over all sources and is consistent with the recoverability of individual processes."* Pointwise recovery yes; representing object no.
+- (b) Certified finite-horizon and finite-section intervals exist; each residual is individually realizable; yet a uniform finite-state realization beyond the Nerode index does not exist, and formal Hankel rank is separated from deterministic state complexity by a superpolynomial gap.
+
+> **Unified principle.** Local/pointwise feasibility does not glue into uniform/global representability. The obstruction to gluing is a computable invariant, and its three canonical forms are curvature, truncation residual, and dimension intercept.
+
+Categorically this is why **laxity** is everywhere: the gluing theorem in (c,d) is *lax*-functorial; the parallel tensor in (g) is *not closed*; quotient composition in (b) is only monotone, with variational *gaps* rather than identities. **The defect is the mediating 2-cell of a lax structure.** Composition of local solutions is lax; the correction term is the science.
+
+---
+
+## 6. Two headline laws
+
+### Law I — The Price of Determinism / Normalization
+
+*Imposing determinism or normalization on a type is strictly more expensive than linearity or positivity, sometimes catastrophically so.*
+
+- (b): formal Hankel rank versus deterministic state complexity — a **superpolynomial, sub-exponential determinism gap**. Grounding's resource is operator rank; commitment's is quotient index; they are not interchangeable.
+- (e,g): unnormalized CP maps have a two-sided adjunction; normalized/deterministic combs have **neither adjoint at any order**. Finite-dimensional Hilbert spaces are dualizable, but trace scaling and rank-one evaluation prevent restricting dualizability to deterministic channels.
+- (b) again: the interiority hypothesis is exactly the price of leaving probability coordinates for a normalized chart.
+
+The lesson is substrate-independent: **"deterministic/normalized" is not a mild restriction of "linear/positive"; it is a different universe with its own, higher, representation cost.**
+
+### Law II — The Price of Order
+
+*Sequential composition with non-commuting constraint changes makes local safety non-composable; the defect is first-order in loop area and grows with process order.*
+
+- (c,d): holonomy, and the bound on margin erosion by viability-weighted curvature, with boundary resets at their true order.
+- (e,g): the no-go becomes unavoidable **from order three onward** in the family stable under arbitrary auxiliary combs — temporal order cannot be curried away.
+- (b): memory *is* the irreducibility of order to state; mistake complexity $\Theta(M\log M)$ and agnostic regret $\Theta(\sqrt{TM\log M})$ are the sequential price of discovering which residual class you occupy.
+
+Memory, holonomy, and higher-order process type are three faces of one fact: **you cannot replace "when" by "where" for free.**
+
+---
+
+## 7. The escape trilemma, and its independence
+
+(e,g) names three ways around the obstruction: **enlarge the type universe, remove normalization, or accept controlled approximation.** This is exactly the knob-set of the other papers:
+
+| escape | (b) | (c,d) | (e,g) |
+|---|---|---|---|
+| enlarge the universe | change regime / semantic object; raise $M$; richer charts | re-stratify at regime switches; $\infty$-categorical extension in HoTT | broader normalized type systems may still admit internal homs |
+| remove the constraint | drop determinism (rank vs. index); work in probability coordinates | relax viability / operate in the margin interior | unnormalized CP maps: adjunction returns |
+| certified approximation | $\sigma_{M+1}$, IB gap, oracle inequalities with matching minimax lower bounds, Price-of-Safety surrogate | Lipschitz optics, Banach/KM contraction, margin-erosion bound | $\geq 1/(d_Ad_B)$ diamond-norm floor; sharp cup defect $1-1/\delta^2$ |
+
+And crucially, the corpus **forbids collapsing the trilemma into a hierarchy**. (b) proves an *independence theorem*: the three regimes' obstructions vary independently, so no cross-regime ordering holds. (e) explicitly restricts its no-go to specified process types. (c,d) carries proof-status markers and re-stratification clauses. The unified statement:
+
+> **Type-relativity.** A no-go is a statement about a declared feasible set, not about nature. Defects are therefore incommensurable: there is no universal exchange rate between state budget, curvature, and dimension.
+
+The $\{0,1,\infty\}$ Rényi/Schatten "vertex correspondence" in (b) — which that paper is careful to call a formal consistency, not a derivation — reads across the whole corpus as an *organizing heuristic* of the same incommensurability:
+
+- **0 (rank/support/counting):** Nerode index, Hankel rank, zero-retention thresholds, affine-dimension polynomials and the intercept, RAF-set generation as a filtered colimit of supports.
+- **1 (entropy/Fisher/divergence):** KL and information-bottleneck gaps, Fisher–Rao policy bundle and KKT projection, the logarithmic boundary terms of composition- and tensor-additive scalar laws.
+- **∞ (worst case/operator):** sharp-constant spectral converses and Schatten templates, diamond-norm floors and sharp cup defects, worst-case positive-part contraction in the small-loop theorem, mistake and regret bounds.
+
+---
+
+## 8. The constructive counterpart: contraction and certification
+
+The corpus is not a catalogue of impossibilities. Each no-go is paired with a **certified substitute**, and the pairing is structurally the same: a Lipschitz/contraction statement that converts the defect into a *budgeted guarantee*.
+
+- (c,d): a single composition theorem types the seven domain bridges as **optics**, with per-optic Lipschitz constants and a **Banach contraction** of the Krasnoselskii–Mann-averaged update; the projected CPTP contraction settles the Zeno self-reference.
+- (b): achievability by quotient machines; **adaptive oracle inequalities with a matching minimax lower bound** under explicit floors; a linear second-order Price-of-Safety surrogate with a **Ky Fan majorization law**.
+- (e,g): exact ranks at every order, exact stationarity equations, qubit phase classifications, and sharp worst-case approximation floors.
+
+Note the convergence of the categorical formalism: **Mealy machines are lenses; combs are higher-order optics; stratified connections with boundary spans are lax functors into an optic category.** Optics give the composition; Lipschitz constants give the contraction; laxity gives the defect. This is the single compositional language the corpus has converged on.
+
+---
+
+## 9. The computational stratum
+
+The defect has three costs, and the corpus covers the matrix: **existence** (no-go theorems), **magnitude** (defect formulas), and **search** (tractability). (b) supplies the search layer explicitly — retention is NP-complete in the Gaussian quadratic restricted regime, NP-hard under promise with APX-hardness for unrestricted full KL, with exact mistake complexity and regret rates. The unified reading: *even where a finite, viable, or normalized residual exists, finding it is hard, and approaching the defect bound requires adaptivity whose price is itself a matching minimax lower bound.*
+
+---
+
+## 10. Methodological layer: typed claims and graded status
+
+A sixth pillar, easy to miss but genuinely shared: **every assertion carries a type signature and a proof-status label.**
+
+- (b): "every approximation claim carries an explicit type signature fixing regime, feasible set, aggregation, support, protocol, and analytical bridge, so that statements from different regimes are not conflated"; results conditional on a multiletter Nehari/AAK theorem are flagged as such; the undifferentiated open problem is replaced by sharply posed programs.
+- (c,d): Set-level theorem versus ∞-categorical/HoTT extension marked proof-sketch; tie-breaks declared; invariance axes enumerated.
+- (e,g): the no-go restricted to specified process types, with the consistency of individual recoverability stated explicitly.
+
+This is the epistemic analogue of the mathematics: **just as there is no free internalization of the environment, there is no free internalization of a claim across type boundaries.** The discipline of typed, status-graded assertion *is* the defect calculus applied to the corpus itself.
+
+---
+
+## 11. Where (f) sits, and the open seams
+
+The missing (f) is, by (c,d)'s own cross-reference, the **application paper: the atomic curvature measure and its genome-scale validation** — the empirical instantiation of Law III (certified substitutes) in a biological substrate, complementing (b)'s learning-theoretic protocols and (e,g)'s quantum dimension counts. The six-axis robustness battery (carbon, oxygen, nitrogen, phosphate, iron, non-medium maintenance stress), with labels invariant except at regime switches and invariance under canonical flux selection, is the empirical signature of the boundary principle of §4: **nothing moves on a stratum; everything moves at a wall.**
+
+The unified picture also makes the remaining open problems look like one problem seen from three sides:
+
+1. **Exact symbolic deterministic grounding** (b) = the determinism surcharge at finite budget = the finite-budget version of "why normalized types lose their adjoints."
+2. **The multiletter Nehari/AAK theorem** (b) = whether the spectral defect formula survives non-commutative alphabets = the same question (e,g) answers negatively for normalized combs at order $\geq 3$.
+3. **The ∞-categorical/HoTT extension** (c,d) = whether lax gluing of local flat data can be strictified in a higher universe = (e,g)'s "enlarge the type universe" escape, pursued homotopically.
+
+A natural research program the unification suggests: compute the **holonomy of the decoration functor** — treat (e,g)'s order-by-order normalization defects as the curvature of a stratified connection on the space of process types, with order as the stratification; and dually, read (b)'s state-budget curve $M \mapsto \Delta(M)$ as a *viability margin* whose erosion under non-commuting protocol changes is exactly (c,d)'s small-loop theorem. The three clusters are not merely analogous; they are weldable at Fisher–Rao/interiority, at CPTP contraction/optics, and at rank-versus-determinism.
+
+---
+
+## 12. The picture in one frame
+
+> **A bounded system facing an outside has only three resources — states, paths, and dimensions — and a normalization it may not violate. It therefore cannot represent its own residual for free. On the interior of its constraints the geometry is flat and representation is cheap; at the boundary — active constraints, lost support, the trace-one hyperplane — flatness fails and a defect appears, equal in every case to the first term the budget excludes: the $(M{+}1)$st singular value, the viability-weighted curvature, the pinned dimension intercept. Local safety does not compose; pointwise recovery does not uniformize; laxity is not strictifiable within the type. What can be had instead is sharp: exact thresholds where the defect vanishes, exact spectra for where it does not, contraction bounds that convert it into a certified budget, hardness results for finding the optimum, and three — exactly three — incommensurable escapes: enlarge the universe, drop the normalization, or pay the measured approximation.**
+
+That is the grand picture: **not a theory of what bounded systems can do, but an exact accounting of what they must pay** — and a typed discipline strict enough that the bills from classical automata, metabolic viability, and quantum combs arrive in the same ledger without ever being added up illegitimately.
